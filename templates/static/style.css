@@ -1,0 +1,21 @@
+.edit-btn:hover {
+    background: #c7d2fe;
+}
+
+.cancel-btn {
+    background: #64748b;
+    color: white;
+    margin-left: 8px;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
+.note-card {
+    transition: 0.3s;
+}
+
+.note-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}

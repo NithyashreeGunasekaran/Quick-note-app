@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Quick Note App</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f3ff;
+            color: #1e293b;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 50px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            color: #4f46e5;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .editor {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px
+                rgba(79, 70, 229, 0.08);
+        }
+
+        .editor h2 {
+            margin-top: 0;
+            font-size: 21px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px #e0e7ff;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .save-btn {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #3730a3;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .cancel-btn:hover {
+            background: #cbd5e1;
+        }
+
+        .notes-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+        .notes-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .count {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .note-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #6366f1;
+            box-shadow: 0 3px 12px
+                rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+        }
+
+        .note-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px
+                rgba(79, 70, 229, 0.12);
+        }
+
+        .note-text {
+            font-size: 17px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin-top: 0;
+        }
+
+        .note-date {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .edit-btn {
+            background: #e0e7ff;
+            color: #4338ca;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .edit-btn:hover {
+            background: #c7d2fe;
+        }
+
+        .editing-card {
+            border: 2px solid #4f46e5;
+            background: #eef2ff;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #dc2626;
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 92%;
+                margin: 25px auto;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .editor {
+                padding: 18px;
+            }
+
+            button {
+                padding: 10px 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+
+        <div class="header">
+
+            <h1>📝 Quick Note</h1>
+
+            <p>
+                Capture your thoughts, anytime.
+            </p>
+
+        </div>
+
+
+        <!-- NOTE EDITOR -->
+
+        <div class="editor">
+
+            <h2 id="editorTitle">
+                Write a Note
+            </h2>
+
+            <form id="noteForm">
+
+                <textarea
+                    id="noteInput"
+                    placeholder="What's on your mind?"
+                    required
+                ></textarea>
+
+                <div class="button-group">
+
+                    <button
+                        type="submit"
+                        id="saveBtn"
+                        class="save-btn">
+
+                        Save Note
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelBtn"
+                        class="cancel-btn"
+                        hidden>
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </div>
+
+
+        <!-- SAVED NOTES -->
+
+        <div class="notes-header">
+
+            <h2>Saved Notes</h2>
+
+            <span id="noteCount" class="count">
+                0 notes
+            </span>
+
+        </div>
+
+        <div id="notesList"></div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const form =
+            document.getElementById("noteForm");
+
+        const input =
+            document.getElementById("noteInput");
+
+        const notesList =
+            document.getElementById("notesList");
+
+        const saveBtn =
+            document.getElementById("saveBtn");
+
+        const cancelBtn =
+            document.getElementById("cancelBtn");
+
+        const editorTitle =
+            document.getElementById("editorTitle");
+
+        const message =
+            document.getElementById("message");
+
+        const noteCount =
+            document.getElementById("noteCount");
+
+
+        // Store the currently edited note ID
+
+        let editingId = null;
+
+
+        // =====================================
+        // SHOW MESSAGES
+        // =====================================
+
+        function showMessage(text, type) {
+
+            message.textContent = text;
+
+            message.className = type;
+
+        }
+
+
+        // =====================================
+        // RESET EDITOR
+        // =====================================
+
+        function resetEditor() {
+
+            editingId = null;
+
+            input.value = "";
+
+            editorTitle.textContent =
+                "Write a Note";
+
+            saveBtn.textContent =
+                "Save Note";
+
+            cancelBtn.hidden = true;
+
+        }
+
+
+        // =====================================
+        // START EDITING
+        // =====================================
+
+        function editNote(note) {
+
+            editingId = note.id;
+
+            input.value = note.text;
+
+            editorTitle.textContent =
+                "Edit Note";
+
+            saveBtn.textContent =
+                "Update Note";
+
+            cancelBtn.hidden = false;
+
+            showMessage("", "");
+
+            input.focus();
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // =====================================
+        // LOAD ALL NOTES
+        // =====================================
+
+        async function loadNotes() {
+
+            try {
+
+                const response =
+                    await fetch("/notes");
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Could not load notes"
+                    );
+
+                }
+
+                const notes =
+                    await response.json();
+
+                notesList.replaceChildren();
+
+                noteCount.textContent =
+                    notes.length +
+                    (notes.length === 1
+                        ? " note"
+                        : " notes");
+
+
+                // If there are no notes
+
+                if (notes.length === 0) {
+
+                    const empty =
+                        document.createElement("div");
+
+                    empty.className = "empty";
+
+                    empty.textContent =
+                        "No notes yet. Write your first note!";
+
+                    notesList.append(empty);
+
+                    return;
+
+                }
+
+
+                // Display each note
+
+                notes.forEach(note => {
+
+                    const card =
+                        document.createElement("div");
+
+                    card.className = "note-card";
+
+                    if (editingId === note.id) {
+
+                        card.classList.add(
+                            "editing-card"
+                        );
+
+                    }
+
+                    const text =
+                        document.createElement("p");
+
+                    text.className = "note-text";
+
+                    text.textContent = note.text;
+
+
+                    const date =
+                        document.createElement("small");
+
+                    date.className = "note-date";
+
+                    date.textContent =
+                        "Created: " +
+                        note.created_at +
+                        " UTC";
+
+
+                    const editBtn =
+                        document.createElement("button");
+
+                    editBtn.className = "edit-btn";
+
+                    editBtn.type = "button";
+
+                    editBtn.textContent = "✎ Edit";
+
+                    editBtn.addEventListener(
+                        "click",
+                        function() {
+
+                            // Remove previous selection
+                            document.querySelectorAll(
+                                ".editing-card"
+                            ).forEach(item => {
+
+                                item.classList.remove(
+                                    "editing-card"
+                                );
+
+                            });
+
+                            card.classList.add(
+                                "editing-card"
+                            );
+
+                            editNote(note);
+
+                        }
+                    );
+
+
+                    card.append(text);
+
+                    card.append(date);
+
+                    card.append(editBtn);
+
+                    notesList.append(card);
+
+                });
+
+            }
+
+            catch (err) {
+
+                showMessage(
+                    "Could not load notes. Try again.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // =====================================
+        // SAVE OR UPDATE NOTES
+        // =====================================
+
+        form.addEventListener(
+            "submit",
+
+            async function(event) {
+
+                event.preventDefault();
+
+
+                // Browser-side validation
+
+                if (!input.value.trim()) {
+
+                    showMessage(
+                        "Note cannot be empty.",
+                        "error"
+                    );
+
+                    input.focus();
+
+                    return;
+
+                }
+
+                const isEditing =
+                    editingId !== null;
+
+                let url = "/notes";
+
+                let method = "POST";
+
+
+                // Use PUT when editing
+
+                if (isEditing) {
+
+                    url = "/notes/" + editingId;
+
+                    method = "PUT";
+
+                }
+
+                saveBtn.disabled = true;
+
+
+                try {
+
+                    const response =
+                        await fetch(url, {
+
+                            method: method,
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                text: input.value
+
+                            })
+
+                        });
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        showMessage(
+                            data.error ||
+                            "Something went wrong.",
+                            "error"
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Reset after successful save
+
+                    resetEditor();
+
+
+                    // Reload notes without page refresh
+
+                    await loadNotes();
+
+
+                    // Show success message
+
+                    if (isEditing) {
+
+                        showMessage(
+                            "✓ Note updated successfully!",
+                            "success"
+                        );
+
+                    }
+
+                    else {
+
+                        showMessage(
+                            "✓ Note saved successfully!",
+                            "success"
+                        );
+
+                    }
+
+                }
+
+                catch (err) {
+
+                    showMessage(
+                        "Could not connect to the server.",
+                        "error"
+                    );
+
+                }
+
+                finally {
+
+                    saveBtn.disabled = false;
+
+                }
+
+            }
+        );
+
+
+        // =====================================
+        // CANCEL EDITING
+        // =====================================
+
+        cancelBtn.addEventListener(
+            "click",
+            function() {
+
+                resetEditor();
+
+                showMessage(
+                    "Editing cancelled.",
+                    ""
+                );
+
+                document.querySelectorAll(
+                    ".editing-card"
+                ).forEach(item => {
+
+                    item.classList.remove(
+                        "editing-card"
+                    );
+
+                });
+
+            }
+        );
+
+
+        // =====================================
+        // INITIAL LOAD
+        // =====================================
+
+        loadNotes();
+
+    </script>
+
+</body>
+
+</html>
